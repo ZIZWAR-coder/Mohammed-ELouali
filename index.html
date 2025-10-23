@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marroc - recerca d'Història</title>
+    <link rel="stylesheet" href="stayl.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أنماط إضافية لقائمة السلالات */
+        .dynasty-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--block-hover);
+            border-radius: 12px;
+            border: 2px solid var(--block-border);
+        }
+
+        .dynasty-nav-btn {
+            background: var(--block-bg);
+            color: var(--block-text);
+            padding: 12px 20px;
+            border: 2px solid var(--block-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1em;
+            text-align: center;
+            min-width: 140px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .dynasty-nav-btn:hover {
+            background: var(--block-accent);
+            color: var(--block-bg);
+            border-color: var(--block-accent);
+            transform: translateY(-3px);
+            box-shadow: var(--block-glow);
+        }
+
+        .dynasty-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: var(--block-hover);
+            border-radius: 12px;
+            border-left: 5px solid var(--block-accent);
+            scroll-margin-top: 100px;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--block-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-to-top:hover {
+            background: var(--block-accent2);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .dynasty-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .dynasty-nav-btn {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .dynasty-section {
+                scroll-margin-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div id="menu-icon">☰</div>
+            <div class="logo"><i class="fas fa-link"></i> Marroc TDR</div>
+            <ul id="nav-links">
+                <li><a href="#home" class="nav-link active">Inici</a></li>
+                <li><a href="#history" class="nav-link">Història</a></li>
+                <li><a href="#realitat-diferent" class="nav-link">Realitat Diferent</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="content-section active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Marroc a la Cadena de Blocs</h1>
+                <p>Història i cultura connectades com una cadena de blocs que no es trenca</p>
+                <a href="#history" class="btn">Descobreix la Cadena Històrica</a>
+            </div>
+        </div>
+        
+        <div class="block-grid">
+            <div class="block chain-effect">
+                <h2><i class="fas fa-landmark"></i> Patrimoni Cultural</h2>
+                <p>El Marroc és un país que combina l'autenticitat i la modernitat, on les cultures àrab i amaziga s'uneixen en una harmonia única.</p>
+            </div>
+            
+            <div class="block chain-effect">
+                <h2><i class="fas fa-history"></i> Història Antiga</h2>
+                <p>La història del Marroc s'estén durant milers d'anys, des dels temps antics fins a l'estat modern, amb una cadena contínua de civilitzacions.</p>
+            </div>
+            
+            <div class="block chain-effect">
+                <h2><i class="fas fa-mountain"></i> Diversitat Geogràfica</h2>
+                <p>Des de les imponents muntanyes de l'Atles fins als deserts daurats del sud, el Marroc forma un mosaic geogràfic únic.</p>
+            </div>
+        </div>
+        
+        <div class="block">
+            <h2>Regne del Marroc: Blockchain de Civilitzacions</h2>
+            <p>El Regne del Marroc es troba a l'extrem nord-oest d'Àfrica, amb vistes a la mar Mediterrània al nord i l'oceà Atlàntic a l'oest. Gaudeix d'una ubicació estratègica que el converteix en un punt de trobada entre Àfrica, Europa i el món àrab.</p>
+            <p>El Marroc es caracteritza per una diversitat geogràfica única, des de les serralades de l'Atles fins als deserts daurats del sud, passant per les fèrtils planes i les zones costaneres esteses. Aquesta diversitat natural s'acompanya d'una riquesa cultural que combina l'autenticitat àrab i amaziga amb les influències andalusines i africanes.</p>
+            <p>Aquest lloc web té com a objectiu oferir una visió completa del Marroc, anant més enllà dels estereotips, i revelant la profunditat de la seva història, la riquesa de la seva cultura i la diversitat de la seva societat, mitjançant articles en profunditat i informació precisa.</p>
+        </div>
+    </section>
+
+    <section id="history" class="content-section">
+        <h1>Cadena Històrica del Marroc</h1>
+        <div class="block">
+            <p>La història del Marroc s'estén durant milers d'anys, havent presenciat la successió de múltiples civilitzacions i cultures diverses que van formar la seva identitat única. Des dels temps antics fins a l'estat modern, la història del Marroc explica la història d'un poble resistent i una cultura rica.</p>
+        </div>
+
+        <div class="subsections">
+            <button class="subsection-btn" data-target="prehistoric">Prehistòria</button>
+            <button class="subsection-btn active" data-target="dinasties">Dinasties que han governat</button>
+            <button class="subsection-btn" data-target="marxa-verda">Marxa Verda</button>
+        </div>
+
+        <div id="prehistoric" class="subsection-content">
+            <h2>Prehistòria del Marroc</h2>
+            <div class="article-text">
+                <h3>Aportacions dels Marroquins a l'Estranger</h3>
+                <p>El Marroc és una de les regions més riques del món pel que fa al patrimoni cultural antic, amb assentaments humans que abasten centenars de milers d'anys. Es considera un dels centres culturals més importants del nord d'Àfrica i un testimoni de la creativitat dels humans antics i la seva adaptació a l'entorn.
+                Entre aquestes civilitzacions que hi van sorgir, comencem per la més antiga:</p>
+                
+                <h3>La civilització acheuliana (fa aproximadament 700.000 anys)</h3>
+                <p>Aquesta civilització representa una de les primeres etapes d'assentament humà a la regió.
+                Eines de pedra bifacials primitives fetes de sílex, així com restes òssies pertanyents a l'anomenat Homo erectus, s'han trobat al jaciment "Toma Quarries" prop de Casablanca.. Entre les tècniques més destacades descobertes hi havia el picoteig i el martelleig directe, l'ús de sílex i roques volcàniques. El 1971 es va descobrir a "Salé" una mandíbula de 400.000 anys d'antiguitat , cosa que demostra que els humans antics eren presents en aquesta regió.</p>
+                
+                <h3>Civilització musteriana (c. 300.000–40.000 anys enrere)</h3>
+                <p>Aquesta civilització estava associada amb els neandertals i també amb les formes més antigues d'Homo sapiens del món.El jaciment de Jebel Irhoud es considera el més important d'aquesta civilització, ja que conté les restes més antigues d'Homo sapiens que daten de fa 300.000 anys. Les seves eines es caracteritzaven per l'ús de la tècnica avançada Levallois per fer flocs de pedra afilats. Utilitzaven eines especialitzades com ara raspadors, trepants i ganivets. També practicaven la caça organitzada en grup.</p>
+                
+                <h3>La civilització ateriana (c. 145.000–20.000 anys enrere)</h3>
+                <p>El Marroc es considera el bressol d'aquesta civilització, distingida per una innovació que va canviar la història de la caça.
+                Van inventar les primeres fletxes (cova de Dar es-Sultan) i els collarets de petxines, les joies més antigues conegudes (Google Scholar, Alemanya). Eren caçadors especialitzats en la caça de gaseles i van desaparèixer amb l'assecament del desert del Sàhara</p>
+                
+                <h3>La civilització iberomaurusiana (c. 22.000-8.000 anys enrere)</h3>
+                <p>Aquesta civilització va revelar l'expressió artística humana primerenca a la regió.Al jaciment de la cova de Taforalt es van trobar les joies personals més antigues del món: perles de petxina perforades que daten de fa 82.000 anys. També s'han trobat proves de pràctiques funeràries rituals sofisticades i el cas més antic conegut de trepanació</p>
+                
+                <h3>La civilització capsiana (c. 8.000-2.700 aC)</h3>
+                <p>Aquesta civilització va representar un període de transició, caracteritzat per un estil de vida sedentari i un d'agrícola.
+                Aquesta civilització va sorgir al Marroc i al nord d'Àfrica, durant el qual els humans van començar a domesticar animals com ara ovelles i cabres i a cultivar primers cultius com l'agricultura primitiva (grans silvestres). L'evidència arqueològica també indica la continuació de pràctiques funeràries amb ocre vermell, eines per moldre gra i tècniques primerenques de fabricació de ceràmica.</p>
+            </div>
+        </div>
+
+        <div id="dinasties" class="subsection-content active">
+            <h2>Dinasties que han governat el Marroc</h2>
+
+            <!-- قائمة السلالات المعدلة -->
+            <div class="dynasty-nav">
+                <a href="#idrissides" class="dynasty-nav-btn">Idríssides</a>
+                <a href="#almoravits" class="dynasty-nav-btn">Almoràvits</a>
+                <a href="#almohades" class="dynasty-nav-btn">Almohades</a>
+                <a href="#marinides" class="dynasty-nav-btn">Marínides</a>
+                <a href="#wattasides" class="dynasty-nav-btn">Wattàssides</a>
+                <a href="#saadians" class="dynasty-nav-btn">Saadianes</a>
+                <a href="#alaouites" class="dynasty-nav-btn">Alaüites</a>
+            </div>
+
+            <!-- قسم Idríssides -->
+            <div id="idrissides" class="dynasty-section">
+                <div class="article-text">
+                    <h3>Idríssides: La Primera Dinastia Islàmica</h3>
+                    <p>Quan l'Islam va arribar al Marroc al segle VIII dC, el govern del Llevant (l'Orient Mitjà actual) estava en mans del Califat Abbàssida. Els Abbàssides eren una dinastia descendent d'Abbas, l'oncle del Profeta. Van establir el seu estat a Bagdad i controlaven gran part del món islàmic. Però com qualsevol gran estat, van sorgir revoltes contra ells.</p>
+                    
+                    <p>Una d'aquestes revoltes va ser liderada per Idris ibn Abdullah, un descendent del Profeta (pau i benediccions siguin amb ell) a través d'al-Hasan ibn Ali (que Al·là estigui satisfet amb tots dos). Quan la seva revolta va fracassar, va fugir molt lluny, passant per Egipte i Tunísia i arribant al Marroc. Allà, les tribus amazígues (els habitants indígenes del Marroc) estaven en un estat de caos i es van dividir en tribus, buscant un líder que les unís i els donés legitimitat religiosa. Van trobar aquest home a Idris.</p>
+                    
+                    <p>Idris I va fundar un nou estat anomenat la dinastia Idríssida, amb la seva primera capital a Walili. Després d'aquesta prosperitat, la dinastia va representar una amenaça per a l'Orient, en particular els abbàssides, que van enviar un espia a matar Idris. Això va provocar la mort d'Idris. La seva dona va prendre el relleu, restaurant l'statu quo. El més important era que estava embarassada del fill d'Idris I. Al cap d'un temps, va donar a llum al nen, que llavors es va anomenar Idris II. Aleshores va fundar la ciutat de Fes, que es va convertir en la capital de la dinastia com a ciutat reconeguda per l'aprenentatge, el desenvolupament i l'espiritualitat. L'any 859, Fàtima al-Fihri va fundar la primera universitat del món, la Universitat d'Al-Qarawiyyin.</p>
+                    
+                    <p>Entre els seus èxits hi va haver la difusió de l'Islam entre les tribus berbers, la religió de les quals encara no estava fermament establerta. Van construir la ciutat de Fes, que es va convertir en un centre religiós i cultural per al Marroc. Van establir l'escola de pensament maliki, que continua sent l'autoritat religiosa per als marroquins fins avui. Van difondre la llengua àrab entre les tribus.</p>
+                    
+                    <p>Després de la mort d'Idris II a una edat primerenca, l'estat es va enfrontar a un problema: la successió. Idris II va tenir aproximadament 10 fills. L'esposa d'Idris I, Kenza, va intervenir i va posar fi al conflicte, donant al fill gran, Moulay Muhammad ibn Idris, el gran governador. Els seus germans petits governaven cadascun una regió diferent. Al cap d'un temps, Muhammad ibn Idris va morir i el seu fill Yahya el va succeir. Després d'això, l'estat es va enfrontar a diverses amenaces, inclosa la presa del power i l'amenaça dels estats veïns: els fatimites (Algèria) des de l'est i els omeies (Andalusia) des del nord.</p>
+                    
+                    <p>L'any 958, els fatimites van poder conquerir algunes zones i ocupar la capital, Fes, del domini idrísida. En aquell moment, l'estat omeia va intervenir des del nord per ajudar els idrísides i les tribus amazígues a expulsar els invasors. Els omeies van trobar una oportunitat per controlar el nord del Marroc. Tanmateix, no ho van poder fer. La situació era inestable. El govern idrísid estava dividit i hi va haver conflictes entre les tribus, cosa que el va sumir en el caos fins que va arribar l'estat. Tothom està unit i ells són els defensors.</p>
+                </div>
+                <a href="#dinasties" class="back-to-top">Tornar a dalt ↑</a>
+            </div>
+
+            <!-- قسم Almoràvits -->
+            <div id="almoravits" class="dynasty-section">
+                <div class="article-text">
+                    <h3>Almoràvits</h3>
+                    <p>Després del col·lapse de l'estat idrísid i la fragmentació del Marroc en petits emirats en guerra, el país es va enfonsar en el caos i els conflictes tribals, fent-lo vulnerable a les ambicions externes dels fatimites a l'est i dels omeies a Andalusia al nord. En aquest clima turbulent, va sorgir el moviment almoràvit, un moviment religiós-militar berber originari del desert del Sàhara, amb la visió d'unificar el Marroc sota la bandera de l'Islam.
+                    Els almoràvits eren originalment tribus berbers sanhaja repartides per Mauritània i el Sàhara. Van ser influenciats per un moviment de reforma liderat pel jurista Abdullah ibn Yasin, que va liderar aquest moviment. Aquest moviment tenia com a objectiu promoure l'estricta adhesió als ensenyaments islàmics i difondre'ls entre les tribus. Els que volien difondre l'Islam al Sàhara van reunir les tribus amazígues i van començar a conquerir el Sàhara. El 1045, van aconseguir conquerir la presó de Lamassa. Anys més tard, van arribar a l'emirat d'Aghmat i, des d'allà, van continuar la seva marxa cap a les muntanyes de l'Atles, prop de Laghoutin. Tanmateix, finalment no van poder sotmetre'ls, ja que eren un dels emirats més poderosos de l'època. La batalla de Tumbinguata va posar fi al jurista Abdallah ibn Yasin, que va morir el 1059. Abu Bakr ibn Amir el va succeir, liderant un exèrcit almoràvit cap al Regne de Ghan, que actualment és el sud de Mauritània. Mentre participava en la guerra amb ells, Abu Bakr ibn Amir va morir, i alguns d'ells van ser succeïts per Yusuf ibn Tashfin, que es va convertir oficialment en comandant dels exèrcits almoràvits el 1070. Va decidir expandir-se cap a l'oest, capturant la capital, Alger, el 1086, i Mauritània al sud. Sota el lideratge de Yusuf ibn Tashfin, el moviment es va expandir a un ritme sorprenent. El 1061 dC, Yusuf es va declarar emir dels musulmans i va iniciar el projecte d'unificació del Marroc. Va establir la seva capital, Marràqueix, el 1070 dC, transformant-la en un nou centre cultural i polític. Després va aconseguir sotmetre les diverses tribus marroquines, unificant el Marroc per primera vegada des de la caiguda dels idríssides.</p>
+                    
+                    <p>Després de la caiguda dels omeies a Andalusia el 1085 dC, Yusuf ibn Tashfin va decidir aturar l'avanç dels exèrcits cristians a la batalla de Zalqa el 1086 dC. Va obtenir aquesta victòria, aturant l'avanç espanyol i salvant Andalusia d'un col·lapse prematur. Yusuf no només va proporcionar ajuda, sinó que també va posar fi al govern dels reis taifes i va unificar Andalusia sota la bandera dels almoràvits, establint així un estat únic i poderós que abastava el Marroc i Andalusia.
+                    Els èxits més notables dels almoràvits a Andalusia van ser: Després de la caiguda de Toledo a mans dels espanyols el 1085 dC, els reis taifes van demanar ajuda a Yusuf ibn Tashfin. Va creuar el mar i va guanyar la batalla de Zalqa el 1086 dC, aturant l'avanç espanyol i salvant Andalusia d'un col·lapse prematur. Yusuf no només va proporcionar assistència, sinó que també va posar fi al govern dels reis taifes i va unificar Andalusia sota la bandera almoràvit, establint així un estat únic i poderós que abastava el Marroc i Andalusia.</p>                
+                    
+                    <p>Entre els seus èxits hi ha l'extensió de l'estabilitat al Marroc, la construcció de la ciutat de Marràqueix, que es va convertir en un símbol de l'estat, la difusió del coneixement i la jurisprudència, i l'establiment de l'escola maliki de jurisprudència islàmica com a autoritat religiosa oficial. També es va centrar en les rutes comercials saharianes, i el comerç entre el Marroc i l'Àfrica subsahariana va florir.
+                    Tanmateix, l'estat almoràvit es va debilitar amb el temps a causa dels conflictes interns i la riquesa dels seus governants. Es va enfrontar a un nou repte, els almohades, que finalment el van enderrocar el 1147 dC i van prendre Marràqueix.</p>    
+                </div>
+                <a href="#dinasties" class="back-to-top">Tornar a dalt ↑</a>
+            </div>
+
+            <!-- قسم Almohades -->
+            <div id="almohades" class="dynasty-section">
+                <div class="article-text">
+                    <h3>Almohades</h3>
+                    <p>La història dels almohades va començar quan un dels seus líders, Muhammad ibn Tumart, un erudit i pensador religiós nascut a les muntanyes de l'Atles, va decidir corregir el camí religiós i tornar al concepte de monoteisme pur. Criticant el que considerava les desviacions dels almoràvits, Ibn Tumart va fundar un moviment religioso-polític, criticant les polítiques del sultà governant dels almoràvits en aquell moment i prohibint el mal, des del seu punt de vista, després d'embarcar-se en un viatge per buscar coneixement útil a l'Orient. Finalment va ser expulsat de Fes amb el pretext d'incitació. Muhammad ibn Tumart va decidir tornar als seus orígens a les muntanyes de l'Atles per començar la seva crida des d'allà. Al cap d'un temps, va aconseguir atreure molts seguidors que van seguir la seva visió de reforma i gihad. Mentre difonien el seu missatge, els almoràvits temien aquest moviment i els van lluitar. Finalment, van fugir dels almoràvits i es van dirigir cap a l'Alt Atles amb la idea d'enderrocar els almoràvits. Aquest moviment, no només una crida, el va succeir. El va succeir creant un gran moviment sota el seu lideratge i unint les tribus veïnes. Va llançar un atac sobre Marràqueix, però va perdre la batalla. En tres mesos, Muhammad ibn Tumart va morir i el va succeir el seu deixeble, Abd al-Mu'min, un brillant estadista i poderós líder militar que va demostrar una habilitat excepcional en el lideratge militar i l'administració estatal.</p>                                
+                    
+                    <p>El 1147, Abd al-Mu'min va entrar a Marràqueix i va enderrocar l'últim governant almoràvit, anunciant l'inici d'una nova era per als almohades. Només uns anys abans que el nou estat s'expandís significativament, abastant el Marroc, Algèria, Tunísia, Líbia i fins i tot Andalusia. Així, els almohades es van convertir en un dels imperis més grans de la història de l'Occident islàmic.
+                    Entre els seus majors èxits, van prestar molta atenció a l'arquitectura i la planificació urbana, transformant Marràqueix en una veritable obra mestra arquitectònica. Van construir la famosa mesquita de la Koutoubia, amb el seu minaret, que es va convertir en un símbol de la ciutat, i van erigir la mesquita de Hassan a Rabat, símbol de la seva grandesa. Fins i tot van construir la Giralda de Sevilla, que encara avui es conserva com a testimoni de la seva civilització. Els almohades també es van centrar en la ciència i la filosofia, i la seva era va florir gràcies a grans erudits com Ibn Rushd i Ibn Tufayl, que van contribuir a la jurisprudència, la filosofia i la medicina.</p>
+                    
+                    <p>L'any 548 AH, Abd al-Mu'min va morir, deixant enrere exèrcits i sultans que havia preparat per envair Portoral, Castella i Aragó. Malauradament per a ell, va morir abans de poder començar una guerra contra el sud d'Europa. El seu fill, Yusuf I, va arribar al poder, finalment prenent el relleu del seu pare i participant en guerres contra Portoral, Castella, Aragó i els dissidents almohades a l'est d'Espanya, als quals van aconseguir sotmetre. Pel que fa a Castella, van poder expulsar els musulmans. Així, la guerra entre els almohades contra Portoral, Castella i Andalusia no va cessar fins que va morir Yusuf I, permetent al seu fill, Ya'qub, assumir el tron ​​i mantenir l'estabilitat imperial.</p>
+                    
+                    <p>A al-Àndalus, els almohades es van enfrontar a un gran desafiament dels regnes cristians, especialment amb l'arribada del cristianisme. Van aconseguir una victòria aclaparadora a la batalla d'Alarc el 1195, però la seva amarga derrota a la batalla de l'Àguila el 1212 va suposar un cop fatal per al seu projecte allà. Aquesta derrota no només va minar el seu poder militar, sinó que també va debilitar significativament la seva posició i legitimitat.
+                    Amb el temps, l'estat almohade es va desintegrar a causa de conflictes i divisions internes, fins que Marràqueix, la capital almohade, va caure el 1269 en mans de les tribus zenates, que més tard van fundar la dinastia marínida, marcant l'inici d'un nou capítol en la història marroquina.</p>                
+                </div>
+                <a href="#dinasties" class="back-to-top">Tornar a dalt ↑</a>
+            </div>
+
+            <!-- أقسام إضافية للسلالات الأخرى -->
+            <div id="marinides" class="dynasty-section">
+                <div class="article-text">
+                    <h3>Marínides</h3>
+                    <p>A mitjans del segle XIII, mentre l'estat almohade trontollava sota el pes de la debilitat i la desintegració, una poderosa tribu beduïna va sorgir del desert de l'est del Marroc: els Banu Marin. Aquests nòmades, que vivien una vida nòmada, es van transformar de pastors en guerrers ferotges que van ser capaços de canviar el curs de la història.</p>
+                    <p>Els marínides descendien dels zenata Banu Wassin i es van establir a les regions oriental i sud-oriental del Marroc. Eren beduïns nòmades a principis del segle VII AH (segle XIII dC), que pasturaven ovelles i camells als deserts entre les regions de Figuig i Moulouya (actual Marroc oriental).La seva història comença amb la derrota dels almohades a la batalla d'Al-Uqab a Andalusia, que va conduir a l'afebliment de l'autoritat central dels almohades. Això va conduir a l'explotació de la posició d'Abd al-Haqq ibn Mahyu, que va començar a difondre la idea de l'aparició de l'estat marínida. Van participar en diverses guerres contra els almohades, la majoria de les quals van acabar amb la victòria dels marínides, que van emergir com una potència emergent al Marroc. En aquell moment, el Marroc estava dividit en tres potències principals: els almohades, els marínides i els hàfsides, que controlaven algunes zones del nord-est del Marroc i provenien d'Algèria i Tunísia.Un cop decisiu va venir dels marínides el 1269, cosa que va suposar un cop decisiu per als almohades que havien pres el control de la capital, Marràqueix. El seu ascens al poder no va ser fàcil, ja que van lliurar una sèrie de guerres contra els almohades, incloent-hi Wadi Lakour el 1612 i Wadi Sebgh el 1217. El 1243, el califa almohade Said va decidir reunir un exèrcit de 20.000 soldats per eliminar finalment la influència marínida. Va esclatar una guerra a Abu Biash, prop de Fes, que va acabar amb la derrota dels marínides i la mort de l'emir Muhammad ibn Abd al-Haqq, a qui va succeir el seu germà Abu Bakr.Aquest últim va decidir formar una aliança amb potències veïnes, com els hàfsides i algunes antigues tribus berbers. El 1251, van prendre el control de les ciutats de Rabat i Salé, però hi va haver una resposta del califa almohade al-Murtada, que va decidir el 1252 reconquerir aquestes ciutats. Tanmateix, va perdre la batalla i els marínides van obtenir el domini.</p>
+                    <p>Finalment, la batalla decisiva va tenir lloc a les muralles de Marràqueix. Sis anys de setge prolongat, anys de fam, set i sacrifici. Els marínides van cavar túnels a la nit i van atacar durant el dia. Finalment, a l'hivern del 1269 dC, va caure l'última fortalesa almohade. Marràqueix, la capital almohade, va ser conquerida, posant fi a un llarg imperi i marcant el començament d'un nou estat, els marínides, liderats per Abu Yusuf al-Ya'qub. Com qualsevol estat, els marínides van intentar seguir els passos dels seus predecessors almoràvits intervenint en els afers d'Andalusia. Van proporcionar suport militar als musulmans en batalles com la batalla d'Esencha i van ajudar en el setge de Tarifa. Abu Yusuf al-Ya'qub va aconseguir alguns èxits, com ara el retorn d'algunes ciutats andaluses a la independència, així com algunes fortaleses i pobles que havien estat sota control musulmà, com ara Tarifa, Màlaga i Algesires.</p>
+                    <p>Com qualsevol estat, els estats van començar a debilitar-se amb el temps després de dos segles de govern. La debilitat va començar a infiltrar-se en el cos de l'estat. Els conflictes interns, el luxe i l'extravagància van debilitar la determinació, donant lloc a l'aparició de nous estats anomenats els Wattasins.</p>
+                </div>
+                <a href="#dinasties" class="back-to-top">Tornar a dalt ↑</a>
+            </div>
+
+            <div id="wattasides" class="dynasty-section">
+                <div class="article-text">
+                    <h3>Wattàssides</h3>
+                    <p>Mentre la dinastia marínida estava en la seva fase final, una altra tribu zenata va sorgir del mateix règim governant. Els wattassides, una branca dels Banu Abd al-Wad, no provenien del desert com els seus predecessors marínides, sinó que van sorgir del cor del poder a Fes. Eren ministres i comandants militars de la cort marínida, ben versats en els secrets del govern i les complexitats de la política.</p>
+                    <p>Muhammad al-Sheikh al-Mahdi, un dels dos supervivents de la massacre, es va establir a Asilah el 1465 dC. Des d'allà, va començar a preparar-se per prendre el poder, capturant Fes el 1472 dC. Aquest any, la dinastia wattassida es va establir oficialment, amb Fes com a capital. Els wattassides van haver de repel·lir els atacs portuguesos del nord, que tenien com a objectiu Ceuta, Asilah i Tànger. Havien de controlar els petits emirats que anteriorment havien explotat la debilitat de l'estat marínida i se n'havien separat, com ara la dinastia Banu Rashid, la dinastia Al-Manzari, l'emirat de Debdou i altres. També controlaven algunes regions del sud que havien estat essencialment autònomes sota l'estat marínida. Els portuguesos havien aprofitat l'absència de la dinastia wattassida i van prendre el control d'Asilah. Els portuguesos van prendre el control del tresor wattassida i van capturar diversos membres de la família governant, inclòs Muhammad, sobrenomenat "el portuguès" o "el taronja". Va romandre presoner durant set anys fins que el seu pare el va rescatar. L'estat es va enfrontar a enormes reptes des del començament del seu govern, incloent-hi rebel·lions persistents dels partidaris marínides, l'amenaça constant portuguesa a la costa, crisis econòmiques a causa de la sequera i la fam, i la pressió diplomàtica dels regnes cristians. Tanmateix, la major amenaça per als wattassides era la dinastia saadi, que estava en els seus inicis.</p>
+                </div>
+                <a href="#dinasties" class="back-to-top">Tornar a dalt ↑</a>
+            </div>
+
+            <div id="saadians" class="dynasty-section">
+                <div class="article-text">
+                    <h3>Saadianes</h3>
+                    <p>L'ascens dels saadians no va ser simplement un canvi en l'elit governant; va ser una autèntica revolució popular, que va sorgir de les profunditats del sud del Marroc per redefinir l'equilibri de poder al Magrib. A principis del segle XVI, el Marroc experimentava un estancament polític: la dinastia watàssida de Fes no va poder afrontar l'amenaça portuguesa que drenava les seves costes, la societat estava dividida i el poble buscava un salvador.</p>
+                    <p>Des de la fèrtil vall del Sous, on la cultura berber es barrejava amb la identitat àrab, va encendre's l'espurna del canvi. Els saadians es van presentar com a nobles descendents de la família del profeta, però no es van basar únicament en el llinatge; es van presentar com un projecte d'alliberament. Van entendre l'anhel del poble d'alliberar-se del domini estranger i, frustrats per la incapacitat dels watàssides per expulsar els gazat, van transformar la seva mesquita al poble de Tagdir en un púlpit per a sermons religiosos que van inflamar el sentiment tribal.Mentre els lotassides estaven ocupats repel·lint les invasions portugueses i espanyoles, els saadians, liderats per Muhammad Qaid Saadin, avançaven des del sud del Sàhara en el seu camí cap a l'alliberament del Marroc i l'enderrocament dels lotassides.</p>
+                    <p>El que distingia els saadians era la seva sorprenent capacitat per construir aliances tribals complexes, reunint els berbers del Souss, les tribus Haha i els xeics de la Zawiya. Van transformar-se d'un moviment local en una força d'alliberament nacional. Van aconseguir capturar Marràqueix i van iniciar una brillant guerra de guerrilles contra els forts portuguesos del sud, alliberant amb èxit Agadir el 1541. Aquest atac va trencar el mite de la supremacia portuguesa i va conduir a la posterior caiguda dels forts europeus.</p>
+                    <p>A mesura que passava el temps, els saadians es van acostar a la capital lotassiana, Fes, i es van involucrar en una batalla coneguda com la Batalla d'Abu Uqba. Aquesta guerra duraria dies i va acabar amb la derrota dels lotassides i la retirada d'Abu Abbas, el comandant lotassià, i el seu retorn a Fes. A l'altre bàndol dels saadians, el sultà Ahmed ben Sheikh es va rebel·lar contra el seu germà, Al-A'raj, que havia pres el poder. La seva guerra amb els lotasians va continuar. De fet, després d'una sèrie de batalles, va aconseguir entrar a Meknes i assetjar Fes durant un any sencer, capturant-la finalment i eliminant els lotasians el 1554.</p>
+                    <p>Si els saadians tenen un assoliment per ser recordats, és la batalla de Wadi al-Makhazin (la batalla dels Tres Reis) el 1578. Aquesta batalla no va ser només una victòria militar; va ser un terratrèmol polític que va sacsejar els trons d'Europa. Es van expandir per tot el Marroc, que estava dividit en aquell moment.
+                    El final va ser tràgic per als portuguesos: el seu rei va ser assassinat, el seu exèrcit va ser aniquilat i els seus presoners es comptaven per milers. Però el Marroc també va pagar un preu alt, ja que els saadians van perdre el seu sultà, Abd al-Malik, el mateix dia. Aquesta batalla va transformar el Marroc en una gran potència regional i va conduir a l'ocupació espanyola de Portugal durant 60 anys.
+                    Sota el regnat d'Ahmad al-Mansur (1578–1603 dC), la dinastia saadian va arribar al cim de la seva glòria. No era només un líder militar, sinó un estat per dret propi. Conscient que el seu poder econòmic vindria del sud, controlava les rutes comercials saharianes, especialment la ruta de l'or des de Timbuctu i Ghana. També va introduir la moneda "or" saadiana, que es va convertir en una forma acceptada d'intercanvi internacional.</p>
+                    <p>A Marràqueix, al-Mansur va construir el Palau El Badi, una obra mestra del seu temps, important materials de construcció d'Itàlia, marbre de Carrara i or del Sudan. Va transformar la ciutat en una capital que rivalitzava amb Fes en bellesa i arquitectura.Però el final dels saadians va ser tan tràgic com el seu començament. Després de la mort d'Al-Mansur Eddahbi el 1603, l'estat es va dividir en emirats en guerra: un a Marràqueix, liderat per Zaydan, i un altre a Fes, liderat per Muhammad al-Shaykh al-Ma'mun. No contents amb el conflicte intern, van buscar l'ajuda de potències estrangeres, obrint la porta a la intervenció espanyola i anglesa.
+                    El que és més greu, van perdre la legitimitat sobre la qual s'havien construït. Aquells que els havien portat al poder sota la bandera de la gihad i el monoteisme els veien ara lluitant pel poder i demanant l'ajuda dels cristians els uns contra els altres. Aquest buit va preparar el camí per a l'ascens de la dinastia alauita, que es va presentar com una alternativa al caos dels saadians.</p>
+                </div>
+                <a href="#dinasties" class="back-to-top">Tornar a dalt ↑</a>
+            </div>
+
+            <div id="alaouites" class="dynasty-section">
+                <div class="article-text">
+                    <h3>Alaüites</h3>
+                    <p>L'ascens dels alauites no va ser simplement un canvi en la dinastia governant; va ser un restabliment complet de l'estat marroquí després d'un període de caos i col·lapse. A mitjans del segle XVII, el Marroc experimentava un estat de fragmentació política terrorífica. La dinastia saadian s'havia esfondrat, deixant enrere un llegat de conflictes fratricides, intervenció estrangera i el domini de diversos poders locals. D'aquest caos, va sorgir una família descendent de la família del profeta a la ciutat oasi de Tafilalt, que portava amb si un projecte clar: la reunificació del Marroc sota una forta autoritat central.</p>
+                    <p>Els alauites eren originaris del sud-est del Marroc, a l'oasi de Tafilalt, un important centre comercial a la ruta de les caravanes saharianes. No eren aliens al poder; gaudien d'un llinatge noble i exercien influència espiritual i política a la seva regió. Però el líder, Moulay Rachid, es va adonar que les condicions històriques eren madures per a l'aparició d'un nou estat. Amb una rara habilitat política i militar, va començar a unificar el Marroc peça a peça.
+
+                    La batalla per unificar el Marroc va ser com una delicada operació quirúrgica. Al nord, hi havia emirats independents, a les planes, tribus poderoses controlaven les carreteres, i a les principals ciutats, les elits locals es negaven a sotmetre's a una autoritat central. Moulay Rachid va liderar una sèrie de batalles contra tribus rivals, conegudes com les Batalles de la Unificació (1664–1668). Les més notables d'aquestes van ser la Batalla de Dila'i Zawiya, els enfrontaments amb l'Emirat de Tazroualt, els conflictes amb les tribus de l'Atles Mitjà i un cop dolorós per als saadians: la captura de Fes el 1666. Moulay Rachid va entrar victoriós a Fes després d'un setge que va durar diversos mesos, i la caiguda de Marràqueix el 1669, posant fi efectivament al domini saadià.</p>
+                    <p>Si Moulay Rachid va ser el fundador, Moulay Ismail (1672–1727) va ser el constructor. Va governar durant mig segle, transformant el Marroc en una important potència regional. Va crear un poderós exèrcit permanent conegut com a "Exèrcit d'Esclaus Bukhari", va construir una xarxa de castells i forts per tot el Marroc i va establir relacions diplomàtiques amb potències europees com França i Anglaterra.
+
+                    Però el seu major assoliment va ser establir les bases d'un estat modern. Va unificar el sistema administratiu, va establir un sistema fiscal regular, va enfortir l'economia nacional i va mantenir la seguretat a tot el país. Sota el seu regnat, el Marroc va gaudir d'una estabilitat no vista en segles.</p>
+                    <p>Al segle XIX, els alauites es van enfrontar a la seva prova més difícil: l'expansió colonial europea. Les potències europees, especialment França i Espanya, tenien el Marroc al punt de mira de les seves ambicions. Els sultans alauites van liderar la lluita per la independència amb totes les seves forces. La batalla d'Isly el 1844 contra França i la batalla de Tetuan el 1860 contra Espanya van demostrar la resistència de l'estat alauita malgrat la superioritat militar europea.Els alauites van afrontar reptes importants durant el seu govern, com ara:
+                    Revoltes internes Al llarg dels segles, la dinastia es va enfrontar a nombroses rebel·lions tribals, com les de les tribus berbers de l'Atles, que qüestionaven l'autoritat central. La resposta sovint combinava la repressió militar amb la negociació.
+                    El període colonial: Durant el protectorat francès (1912-1956), el sultà alauita va ser marginat políticament, però va mantenir el seu paper. Després de la independència, Mohammed V va restaurar l'autoritat reial, explotant la seva imatge com a líder nacional, i va restaurar l'ordre.</p>
+                </div>
+                <a href="#dinasties" class="back-to-top">Tornar a dalt ↑</a>
+            </div>
+        </div>
+
+        <div id="marxa-verda" class="subsection-content">
+            <div class="green-march">
+                <h2><i class="fas fa-flag"></i> Marxa Verda</h2>
+                <p>El 1975, el Marroc s'enfrontava a tensions regionals i polítiques. El Sàhara Occidental, un antic territori sota administració espanyola des del 1884, és ric en recursos naturals (com ara fosfats i pesqueres) i està estratègicament situat per accedir a l'oceà Atlàntic. La Cort Internacional de Justícia de La Haia (16 d'octubre de 1975) va dictaminar que, tot i que hi havia vincles històrics entre el Sàhara Occidental i el Marroc, no hi havia sobirania territorial que justifiqués la reclamació del Marroc.</p>
+                <p>A mitjans de la dècada de 1970, el Marroc es va trobar davant d'un important repte històric. El Sàhara marroquí, que havia estat sota ocupació espanyola des del 1884, s'havia convertit en un problema nacional per a tots els marroquins. La seva demanda de restauració de la sobirania sahrauí va portar el rei Hassan II a llançar el moviment pacífic més gran de la història per recuperar el territori usurpat.
+                El rei Hassan II va parlar sobre l'organització d'una marxa popular pacífica cap al Sàhara el 16 d'octubre de 1975, amb la participació de 350.000 voluntaris marroquins de totes les edats i orígens. Els voluntaris portaven còpies de l'Alcorà i banderes nacionals, emfatitzant la naturalesa pacífica de la marxa sense portar cap arma. La marxa va començar el 6 de novembre de 1975 i va recórrer aproximadament 40 quilòmetres dins del Sàhara. La marxa va concloure el novembre de 1975, havent aconseguit els seus objectius. Això va marcar el final de quatre dies de marxa pacífica, amb l'objectiu d'alliberar el Sàhara. De fet, som testimonis de l'Acord de Madrid, que, el 14 de novembre de 1975, Espanya va signar, posant fi a la seva presència al Sàhara.</p>                                
+                <p>Pel que fa a l'aspecte geogràfic, les respostes mostren coneixements variables entre els participants. A la primera pregunta sobre l'estret que separa el Marroc d'Espanya, la majoria dels participants (86,7%) van respondre correctament "l'estret de Gibraltar". Això indica que aquesta informació és àmpliament coneguda.
+
+                 Pel que fa a la mesquita més gran del Marroc, les respostes van ser més variades. Tot i que la resposta correcta va ser "Casablanca" (Mesquita d'Hassan II), només el 46,7% dels participants la van identificar correctament, mentre que el 30% van triar Rabat i el 16,7% van triar Fes. Això és bo, tot i que és una pregunta una mica difícil que requereix més coneixements.
+
+                Finalment, pel que fa a la muntanya més alta del Marroc i de tot el nord d'Àfrica, el 40% de les respostes van indicar que era el mont Tabkal, que és la resposta correcta. Això suggereix una major dificultat en aquest àmbit. Una pregunta d'aquest tipus requereix un coneixement més especialitzat de la geografia física del país, i és natural que el percentatge de respostes correctes sigui inferior en comparació amb altres preguntes més comunes i conegudes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="realitat-diferent" class="content-section">
+        <h1>Marroquins a l'estranger: Més enllà de l'estereotip</h1>
+        <div class="reality-section">
+            <p>Essencialment, l'objectiu altres treball de recerca és corregir la imatge generalitzada que tenen els espanyols dels marroquins. Molts creuen que els marroquins no són més que lladres i vàndals, mentre ignoren el fet que no tothom és com ells esperen. Alguns busquen una vida lliure de problemes i intenten integrar-se a la societat i contribuir-hi. D'altres ignoren els valors morals que els han inculcat els seus pares i els valors religiosos, i en canvi es dediquen a robar i a aldarulls,cosa que contribueix a l'augment del seu nombre, la majoria dels quals són joves.</p>            
+            <h2>Una raó per a la immigració en primer lloc</h2>
+            <p>Començarem abordant el tema de la immigració marroquina a Espanya. La història comença amb les condicions al Marroc, on les oportunitats econòmiques són limitades per als joves. L'atur és elevat, especialment entre els graduats universitaris. Els que treballen sovint reben sous que no s'adapten a l'augment del cost de la vida. Alguns empresaris guanyen grans quantitats de diners mentre paguen poc als seus treballadors. Un exemple clar d'una zona propera a la meva ciutat natal, Ayoune Sidi Mellouk, és on aquells que no han pogut trobar feina no tenen més remei que treballar en l'agricultura (com ara la collita d'olives) per un salari que no supera els 10 dòlars al dia. Aquest salari equival a aproximadament 100 dírhams marroquins. És cert que el valor de la moneda és diferent a cada pais. 10 dòlars al Marroc són suficients per comprar àpats bàsics per a un dia, a diferència dels 10 dòlars a Espanya, que són suficients per comprar un sol àpat en un restaurant econòmic. Tanmateix, aquest salari és suficient per justificar una renda bàsica de subsistència, cosa que fa impossible que treballador del camp ni tan sols consideri comprar una casa o un cotxe. Els joves marroquins, o els de qualsevol altre país, veuen a les xarxes socials imatges radiants dels seus companys a Europa: cotxes nous, apartaments còmodes i un estil de vida luxós. Aquestes imatges els semblen el paradís a la terra, però no s'adonen de les llargues jornades laborals, la dificultat d'integració, l'alienació i la solitud. No tot el que veuen és real. Això els porta a considerar la immigració legal o il·legal per millorar les seves vides en un país amb salaris alts i bones lleis, a diferència del seu.</p>            
+            <h2>Entre l'estereotip i la realitat estadística.Els fets contradiuen les afirmacions</h2>
+            <p>Tornem a la idea principal d'aquest tema, que és la visió d'alguns marroquins espanyols. És important començar la nostra anàlisi des d'una perspectiva integral i no generalitzar dient "Jo estic per a tothom". Observem que hi ha un grup que veu els marroquins com un grup únic i homogeni, mentre que d'altres reconeixen la diversitat entre ells.
+
+            Em centraré aquí en el primer grup, que té una imatge estereotipada de la comunitat marroquina a la societat espanyola. Es creu àmpliament que els marroquins constitueixen un únic grup amb inclinació criminal. Tanmateix, verifiquem i determinem la validesa d'aquesta informació basant-nos en estadístiques oficials, que confirmen i destaquen que l'estereotip no és coherent amb la realitat estadística.
+            Segons l'informe anual de criminalitat (2023) publicat pel Ministeri de l'Interior espanyol, es va mostrar que els delictes es distribueixen entre tots els segments de la societat i no es concentren en una categoria "nacional" específica. Pel que fa a les acusacions que vinculen els marroquins amb la delinqüència, l'informe proporciona dades impactants que refuten aquestes afirmacions. Mostra que el percentatge de delictes comesos per marroquins no supera el 3,7% del total de delictes a Espanya. A més, la naturalesa d'aquests delictes sovint és el resultat de condicions de vida o econòmiques difícils, més que no pas de motius criminals, com es denuncia habitualment. (Interior, Gob) A partir d'aquesta informació, és evident que els delictes comesos pels marroquins són molt baixos en comparació amb altres grups.</p>
+            <h2>Contribucions econòmiques i socials: històries d'èxit</h2>
+            <p>Segons un estudi de l'Observatori Espanyol de les Migracions, els immigrants marroquins contribueixen significativament al sistema de seguretat social espanyol. En un altre context, en el sector educatiu, trobem un informe del (Real Instituto Elcano), que indica un augment del nombre d'estudiants d'origen marroquí a les universitats espanyoles, que estan aconseguint resultats acadèmics destacats.
+
+            Pel que fa a les històries d'èxit inspiradores, alguns exemples il·lustres inclouen la Dra. Fatima Zahra, que es va convertir en la primera metgessa marroquina a dirigir el servei de cirurgia cardíaca del prestigiós Hospital Gregorio Marañón; l'empresari Mohamed Cherif, fundador de la cadena de restaurants de Tànger, que ha proporcionat oportunitats laborals a més de 120 persones; i l'atleta Mohamed Haji, que ha representat Espanya en competicions internacionals. Aquests exemples reflecteixen la veritable cara de la comunitat marroquina, ambiciosa i ambiciosa, que lluita per aconseguir-ho</p>
+            <h2>Origen dels estereotips i islamofòboa</h2>
+            <p>L'origen de l'estereotip i la islamofòbia és que quan es produeix un incident i la informació oficial és escassa o no està disponible, la ment humana recorre automàticament al biaix de confirmació, buscant informació que doni suport a creences preconcebudes. Una altra raó és la història de relacions complexes entre Espanya i el Marroc, que condueix a la memòria col·lectiva de conflictes anteriors. Aquestes són algunes de les raons. Si vegem com funciona l'estereotip pas a pas, primer arribarem al succés misteriós, és a dir, la manca d'informació oficial, el buit mediàtic, és a dir, la propagació de rumors, a més de la interpretació esbiaixada, és a dir, vincular l'incident al grup més negativament conegut.
+
+            Explicarem el concepte d'islamofòbia, que és la por, el prejudici o l'odi dels musulmans o de qualsevol cosa associada amb l'islam. Aquest fenomen es pot manifestar de diverses formes. La islamofòbia combina sentiments, actituds i accions hostils envers l'islam i els musulmans. Sovint es basa en estereotips, generalitzacions i ignorància sobre aquesta religió.(Net, 2025)
+            Les manifestacions de la islamofòbia poden variar en intensitat i forma; poden incloure insults verbals, comentaris despectius, burla o acusacions públiques. O agressions físiques, danys materials o atacs a mesquites. O polítiques o pràctiques institucionals que discriminen les persones per la seva fe islàmica. O la cobertura mediàtica de notícies que vincula sistemàticament l'Islam amb el terrorisme o la violència. 
+
+
+            El paper colonial i històric en la distorsió de la imatge de l'Islam
+            En el context espanyol específicament, Riyad Tatari, cap del Comitè Islàmic de Madrid, afirma que "la persecució dels musulmans ha existit des de la caiguda d'Andalusia, i això no és res de nou. Tanmateix, malgrat el recent augment de la islamofòbia, és molt menys prevalent que a Espanya abans de 1975".
+            Els musulmans han estat objecte de persecució des de la caiguda d'Andalusia, quan els reis catòlics van practicar les formes més atroços de persecució i deportació contra els musulmans. Aquesta persecució va continuar d'aquesta forma fins a finals del segle XIX, i després es va transformar en persecució històrica i literària, amb l'Islam i els musulmans descaradament distorsionats en llibres d'història i fins i tot en novel·les i reculls de poesia. Aquesta distorsió històrica sistemàtica va establir les bases sòlides per a l'estereotip negatiu dels musulmans, i dels marroquins específicament, en l'imaginari espanyol. (L'origen, islamofòbia) (Webmaster, 1970)
+
+            El Dr. Abdel-Wahhab El-Messiri creu que Occident es creu més fort i té dret a controlar totes les civilitzacions i entitats que l'envolten. Segons el seu punt de vista, els exèrcits europeus van dividir tot el món i van saquejar les seves riqueses, inclòs el món islàmic. Per tant, Occident no accepta l'establiment d'entitats islàmiques o àrabs que puguin resistir les seves idees. Aquesta postura colonial va tenir un paper fonamental en la distorsió de la imatge de l'Islam i els musulmans, ja que l'Islam es presentava com una religió sagnant i els seus seguidors eren tractats amb crueltat. Aquí arribem a l'última versió de la notícia distorsionada.(L'origen, islamofòbia)</p>
+            <h2>Mecanismes per trencar esterotips</h2>
+            <p>En un món cada cop més interconnectat, els prejudicis continuen formant murs invisibles que separen els pobles. L'estereotip que alguns espanyols pinten dels marroquins com a "salvatges i lladres" és simplement el producte natural d'una manca de coneixement real. Aquesta percepció distorsionada prové de diversos factors profundament arrelats. El primer i més important és la "ignorància de la nostra història compartida". Molts espanyols desconeixen que les seves arrels culturals s'estenen profundament en el territori marroquí i que la civilització andalusa va ser producte de la pol·linització creuada de les dues cultures. L'"enfocament negatiu" dels mitjans de comunicació també juga un paper important en el reforç d'aquesta imatge, ja que poques vegades destaquen les contribucions positives de la comunitat marroquina a Espanya.
+
+
+            Per abordar aquest problema, hem de començar pel paper de l'educació en la dissipació de malentesos. Això inclou Miguel Ángel Moratinos, l'enviat especial de l'ONU per a la lluita contra la islamofòbia, que pretén desenvolupar un pla de l'ONU per combatre la islamofòbia amb l'objectiu de "frenar l'augment de l'odi contra l'Islam i els musulmans". Aquest pla es basa en l'educació per dissipar malentesos sobre l'Islam, assenyalant que l'Islam no s'ha entès correctament al món occidental. Afegeix: "Hem de desenvolupar programes dissenyats específicament per aclarir la naturalesa de l'Islam i l'essència del Sant Alcorà. Molta gent parla de l'Islam i de l'Alcorà, afirmant tenir-ne experiència, sense haver llegit mai l'Alcorà i, per tant, ignorant-ne el contingut". Difondre el veritable Islam forma part de la lluita contra la islamofòbia, que requereix informar la gent de la veritat sobre l'Islam, que demana pau, misericòrdia, diàleg interreligiós i defensa de la vida. Organitzacions com la Federació d'Associacions Islàmiques del Brasil (FAMBRAS) treballen incansablement en aquesta direcció a través de conferències, cursos i esdeveniments culturals.
+            (Enviat especial de l'ONU per combatre la islamofòbia: M'ofereixo voluntari per combatre el sentiment antimusulmà a l'Islam, que no s'ha abordat adequadament a Occident, 2025)
+
+
+           Pel que fa a la imatge estereotipada dels marroquins, podem corregir-la organitzant tallers de sensibilització per a estudiants sobre els perills dels estereotips, desenvolupant mitjans de comunicació, formant periodistes en anàlisi objectiva i evitant generalitzacions.
+           Una solució radical per combatre la imatge estereotipada dels marroquins és imposar sancions estrictes a aquells que cometen actes vergonyosos. Aquestes sancions inclouen la confiscació de passaports, la imposició de multes i la tolerància zero envers ells perquè puguin servir d'exemple. Aquestes mesures són necessàries per protegir la imatge de milions de marroquins honorables.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Marroc recerca</div>
+            <p>Marroc recerca TDR</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="copyright">© 2025 Marroc recerca. Tots els drets reservats.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة التنقل بين الأقسام الرئيسية
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // إزالة النشاط من جميع الروابط
+                    navLinks.forEach(a => a.classList.remove('active'));
+                    
+                    // إضافة النشاط للرابط المحدد
+                    this.classList.add('active');
+                    
+                    // إخفاء جميع الأقسام
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // إظهار القسم المحدد
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        
+                        // التمرير إلى الأعلى عند تغيير القسم (للهواتف)
+                        if (window.innerWidth <= 768) {
+                            window.scrollTo(0, 0);
+                        }
+                    }
+                    
+                    // إغلاق القائمة المنسدلة على الهواتف
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('nav-links').classList.remove('active');
+                    }
+                });
+            });
+            
+            // تهيئة التنقل بين الأقسام الفرعية
+            const subsectionBtns = document.querySelectorAll('.subsection-btn');
+            const subsectionContents = document.querySelectorAll('.subsection-content');
+            
+            subsectionBtns.forEach(button => {
+                button.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // إزالة النشاط من جميع الأزرار
+                    subsectionBtns.forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active');
+                    
+                    // إخفاء جميع محتويات الأقسام
+                    subsectionContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // إظهار محتوى القسم المحدد
+                    const targetContent = document.getElementById(target);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+            
+            // القائمة المنسدلة للهواتف
+            document.getElementById('menu-icon').addEventListener('click', function() {
+                document.getElementById('nav-links').classList.toggle('active');
+            });
+            
+            // إغلاق القائمة المنسدلة عند النقر خارجها (للأجهزة المحمولة)
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.getElementById('nav-links');
+                    const menuIcon = document.getElementById('menu-icon');
+                    
+                    if (!navLinks.contains(e.target) && !menuIcon.contains(e.target)) {
+                        navLinks.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
